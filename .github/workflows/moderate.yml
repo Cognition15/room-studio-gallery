@@ -1,0 +1,54 @@
+# A moderator adds the "approved" label to publish a submission, or "removed" to take it out again.
+name: Moderate
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: gallery-index
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.label.name == 'approved' || github.event.label.name == 'removed'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update gallery/index.json
+        env:
+          LABEL: ${{ github.event.label.name }}
+        run: |
+          if [ "$LABEL" = "approved" ]; then python3 scripts/gallery.py add > result.md; else python3 scripts/gallery.py remove > result.md; fi
+      - name: Commit
+        env:
+          LABEL: ${{ github.event.label.name }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "gallery-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add gallery/index.json
+          git diff --cached --quiet || git commit -m "Gallery: $LABEL #$NUMBER"
+          git push
+      - name: Download file
+        # Each design is also a file on the "designs" release: the game downloads it from there,
+        # and GitHub counts those downloads for the "Most downloaded" sort.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABEL: ${{ github.event.label.name }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh release view designs --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
+            gh release create designs --repo "$GITHUB_REPOSITORY" --title "Gallery designs" --notes "Share codes of the published designs. Used by Room Studio; please do not delete."
+          gh release delete-asset designs "$NUMBER.txt" --repo "$GITHUB_REPOSITORY" -y 2>/dev/null || true
+          if [ "$LABEL" = "approved" ] && [ -s "design-$NUMBER.txt" ]; then
+            cp "design-$NUMBER.txt" "$NUMBER.txt"
+            gh release upload designs "$NUMBER.txt" --repo "$GITHUB_REPOSITORY" --clobber
+          fi
+      - name: Tell the submitter
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file result.md
+          gh issue close "$NUMBER" --repo "$GITHUB_REPOSITORY" || true
