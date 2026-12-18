@@ -1,41 +1,51 @@
 # Room Studio community gallery
 
-Designs shared by players of the Oxygen Not Included mods **Room Studio** and **Smart Blueprints**.
-Room Studio shows everything in `gallery/index.json` in its **Open → Community** tab.
+Room and base designs for **Oxygen Not Included**, shared by players of the mods **Room Studio** and
+**Smart Blueprints**. Everything here shows up in the game: in Room Studio, press **Open → Community**.
+From there you can open a design, save it to your blueprints and build it with Smart Blueprints.
 
-## Sharing a design
+## Sharing your design
 
 1. In Room Studio, open your design and press **Open → Community → Submit this design**.
    Your browser opens the submission form with the design already filled in.
-2. Add a short description and press **Submit new issue** (you need a GitHub account).
-3. A bot checks the share code within a minute. A moderator then publishes it.
+2. Add a short description and press **Create** (you need a free GitHub account).
+3. Within a minute a bot checks the share code and comments. A moderator then publishes it,
+   usually within a few days.
 
 You can also submit by hand: **Issues → New issue → Submit a design**, and paste a share code
 (`ONIBP1:...`) from Room Studio's **Share** button or Smart Blueprints' **Copy share code**.
 
-## Moderating
+Designs built on another gallery design are linked to it as remixes. Room Studio fills that in for you.
 
-* Every submission gets the `submission` label and a bot comment saying whether its code works.
-* To publish: add the **`approved`** label. The bot adds it to `gallery/index.json`, comments and closes the issue.
-* To take a design down: add the **`removed`** label to its issue (or delete its entry from `gallery/index.json`).
-* To change a published name or description: edit the issue, remove and re-add `approved`.
-* Every 6 hours the **Stats** workflow counts each design's downloads and 👍 reactions on its issue
-  into `gallery/stats.json` (the game's *Most downloaded* and *Most liked* sorts).
-  Run it by hand under **Actions → Stats → Run workflow**.
+## Rules
+
+* Share your own designs, or ones you have the maker's permission to share.
+* Shared designs may be downloaded, built, changed and re-shared by everyone.
+* Keep names and descriptions friendly. Moderators may edit or remove anything.
+
+## Likes and downloads
+
+Give a design a 👍 on its submission issue to like it (the **Like on GitHub** button in Room Studio opens it).
+Likes and downloads are counted every few hours for the gallery's *Most liked* and *Most downloaded* sorts.
+
+## Something wrong with a design?
+
+Use **Issues → New issue → Report a design**.
+
+---
+
+### For moderators
+
+* Every submission gets the `submission` label and a bot comment saying whether its share code works.
+* Publish: add the **`approved`** label. The bot adds it to `gallery/index.json`, comments and closes the issue.
+* Take down: add the **`removed`** label to its submission issue.
+* Change a name or description: edit the issue, then remove and re-add `approved`.
+* The **Stats** workflow (every 6 hours, or **Actions → Stats → Run workflow**) writes `gallery/stats.json`.
 * Published designs are also files on the **designs** release; the game downloads them from there so
-  GitHub counts the downloads. Please don't delete that release.
+  GitHub counts the downloads. Don't delete that release.
+* Settings needed: Issues on; **Settings → Actions → General → Workflow permissions → Read and write**.
 
-## Setting up (once)
-
-1. Make this repository **public** with Issues turned on.
-2. **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions**.
-3. The labels `submission`, `approved`, `removed` and `invalid` are created by the bot on the first submission
-   (or create them yourself under **Issues → Labels**).
-4. Room Studio reads `https://raw.githubusercontent.com/Cognition15/room-studio-gallery/main/gallery/index.json`.
-   The repository name is built into the mod; players can point Room Studio elsewhere with
-   `"galleryRepo": "<owner>/<repo>"` in `smart-blueprints/Room Studio/studio-settings.txt`.
-
-## Format
+### Format
 
 `gallery/index.json`:
 
