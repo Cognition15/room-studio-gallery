@@ -1,0 +1,31 @@
+# Checks every new or edited submission and tells the submitter whether the share code works.
+name: Check submission
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  issues: write
+jobs:
+  check:
+    # Issue forms only add labels that already exist, so recognise submissions by the form's heading instead.
+    if: contains(github.event.issue.body, '### Share code')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the share code
+        id: check
+        run: python3 scripts/gallery.py check > result.md || echo "invalid=1" >> "$GITHUB_OUTPUT"
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          INVALID: ${{ steps.check.outputs.invalid }}
+        run: |
+          gh label create submission --color 1d76db --description "A design for the gallery" 2>/dev/null || true
+          gh label create invalid --color d73a4a --description "Share code does not work" 2>/dev/null || true
+          gh label create approved --color 0e8a16 --description "Moderator: add to the gallery" 2>/dev/null || true
+          gh label create removed --color 6e7681 --description "Moderator: take out of the gallery" 2>/dev/null || true
+          gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label submission
+          gh issue comment "$NUMBER" --repo "$GITHUB_REPOSITORY" --body-file result.md
+          if [ -n "$INVALID" ]; then gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --add-label invalid
+          else gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label invalid 2>/dev/null || true; fi
