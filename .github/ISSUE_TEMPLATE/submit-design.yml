@@ -48,5 +48,7 @@ body:
     attributes:
       label: Rules
       options:
-        - label: I made this design (or have the maker's permission), and it is fine for everyone to see.
+        - label: I made this design, or I have the maker's permission to share it.
+          required: true
+        - label: Everyone may download, build, change and re-share this design (remixes link back to it).
           required: true
