@@ -1,0 +1,52 @@
+name: Submit a design
+description: Share a Room Studio / Smart Blueprints design with everyone in the in-game Community gallery.
+title: "[Design] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! In Room Studio, **Open → Community → Submit this design** fills this form in for you.
+        A moderator looks at every submission before it appears in the game.
+  - type: input
+    id: name
+    attributes:
+      label: Design name
+      placeholder: Fossil Hall bedroom
+    validations:
+      required: true
+  - type: input
+    id: author
+    attributes:
+      label: Author
+      description: The name shown in the gallery. Leave empty to use your GitHub name.
+  - type: input
+    id: room
+    attributes:
+      label: Room type
+      placeholder: Private Bedroom
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A sentence or two (skins used, what it is for, build tips).
+  - type: input
+    id: remix
+    attributes:
+      label: Remix of
+      description: If you built on a gallery design, its number (Room Studio fills this in).
+  - type: textarea
+    id: code
+    attributes:
+      label: Share code
+      description: The ONIBP1:... code from Room Studio (Share) or Smart Blueprints (Copy share code).
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I made this design (or have the maker's permission), and it is fine for everyone to see.
+          required: true
