@@ -1,0 +1,27 @@
+name: Report a design
+description: A gallery design is broken, copied without permission, or should not be there.
+title: "[Report] "
+labels: ["report"]
+body:
+  - type: input
+    id: design
+    attributes:
+      label: Which design
+      description: Its name, or the number of its submission issue.
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Problem
+      options:
+        - It does not build or load correctly
+        - It was copied from someone else without permission
+        - Inappropriate name or description
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
